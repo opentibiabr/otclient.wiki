@@ -52,6 +52,8 @@ Looks like this in console:
 =======================
 ```
 
+![image](https://user-images.githubusercontent.com/1552144/152238648-1fffa2be-f28d-4985-8764-40688777108f.png)
+
 Notice that the dump output (with exception of userdata / function references) can be copy-pasted directly back into Lua environment (**Lua table definition compliant**) in a variable to if you need to simulate the state and test things out. 
 
 If the dump is small enough for a player message, you could use `dump(input)` to return the string without printing it to a console, and print it out to the player instead. (etc the player who triggers a talkaction). Alternatively, use `pdump(input)` and do both. 
