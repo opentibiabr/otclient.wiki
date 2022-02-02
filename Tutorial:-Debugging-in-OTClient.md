@@ -56,4 +56,6 @@ Looks like this in console:
 
 Notice that the dump output (with exception of userdata / function references) can be copy-pasted directly back into Lua environment (**Lua table definition compliant**) in a variable to if you need to simulate the state and test things out. 
 
+If you want to copy the text or inspect a table further, you can open up `otclient.log` to inspect dump results. 
+
 If the dump is small enough for a player message, you could use `dump(input)` to return the string without printing it to a console, and print it out to the player instead. (etc the player who triggers a talkaction). Alternatively, use `pdump(input)` and do both. 
