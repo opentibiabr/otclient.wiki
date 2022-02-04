@@ -1,14 +1,47 @@
-# Installing otclient
+# Ubuntu 20.04
 
+## 1. Install basic libraries
 First install required development packages using apt-get
 
 ```sh
-sudo apt install -y build-essential cmake git
+sudo apt install -y build-essential cmake git # basic compiler libraries if needed
+
 sudo apt install -y libboost-all-dev libphysfs-dev liblua5.1-dev libssl-dev
 sudo apt install -y libglew-dev libvorbis-dev libopenal-dev zlib1g-dev
+sudo apt install -y liblzma-dev nlohmann-json3-dev
+```
+and if you are using 18.04, you may also need `sudo apt-get install -y libogg-dev`
+
+
+## 2. Manually install protobuf library
+
+Protobuf from ubuntu's apt repository is outdated and will fail 
+You'll require installing protobuf as well. To do so you have to compile it by youself.
+
+First, get the source code:
+```sh
+git clone https://github.com/protocolbuffers/protobuf.git
+cd protobuf
+git checkout v3.19.4 # or find latest stable version
+
+git submodule update --init --recursive
+./autogen.sh
 ```
 
-and if you are using 18.04, you may also need `sudo apt-get install -y libogg-dev`
+To build:
+```sh
+./configure
+make
+make check
+sudo make install
+sudo ldconfig # refresh shared library cache.
+```
+
+
+If you find any problem during this process, you can find more information [here](https://github.com/protocolbuffers/protobuf/blob/v3.19.4/src/README.md).
+
+
+## 3. Installing otclient
 
 Get the sources, compile and run
 
@@ -19,9 +52,10 @@ cmake ..
 make
 ```
 
-## Common Ubuntu problems:
 
-### libphysfs.a
+## 4. Common Ubuntu problems:
+
+### 4.1 libphysfs.a
 
 If you have any error about missing libphysfs.a at the end of the make process, then do install physfs manually like this:
 
@@ -34,11 +68,6 @@ make
 sudo make install
 ```
 
-Remove dependencies if you wish:
-```sh
-cd ../..; rm -fr physfs
-sudo apt autoremove -y libncurses5-dev
-```
 
 * Try again. If the problem persist then do:
 ```sh
@@ -46,7 +75,7 @@ sudo mv /usr/local/lib/libphysfs.a /usr/lib/x86_64-linux-gnu/.
 ```
 
 
-### libvorbis.a
+### 4.2 libvorbis.a
 
 If you have any error about libvorbis.a at the end of the make process, then remove everything and run `cmake` with these arguments:
 ```sh
@@ -55,20 +84,23 @@ rm -fr *;
 cmake .. -DVORBISFILE_LIBRARY:FILEPATH=/usr/lib/x86_64-linux-gnu/libvorbisfile.so -DVORBIS_LIBRARY:FILEPATH=/usr/lib/x86_64-linux-gnu/libvorbis.so
 ```
 
-## Run the client
+
+## 5. Run the client
 
 Once the make process has finished correctly, you can just execute `otclient` file inside the build folder.
 
-```
+```sh
 ./otclient
 ```
 
-## Updating
+
+## 6. Updating
 
 After any modification or `git pull`, just execute `make` again to recompile.
 If there have been any cmake modifications, you might need to execute the `cmake` command again too.
 
-## Tips
+
+## 7. Tips
 If you want to speed up the make process and you have multiple cores, you can use -j to build using multiple cores.
 
 For example, to build using 8 cores:
