@@ -85,6 +85,21 @@ cmake .. -DVORBISFILE_LIBRARY:FILEPATH=/usr/lib/x86_64-linux-gnu/libvorbisfile.s
 ```
 
 
+### 4.3 Compiling protobuf generated codes
+
+Make sure you did install protobuf from step 2.
+
+If you still have any error when building \*.pb.cc or \*.pb.h files, maybe you'll need to regenerate those files.
+
+```sh
+cd src/framework/protobuf/proto/
+./generate.sh
+```
+
+* Try compiling again.
+
+
+
 ## 5. Run the client
 
 Once the make process has finished correctly, you can just execute `otclient` file inside the build folder.
