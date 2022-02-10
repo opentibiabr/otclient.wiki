@@ -1,10 +1,10 @@
-# Microsoft Visual Studio 2017 with vcpkg
+# Microsoft Visual Studio 2022 with vcpkg
 
 #### 1. Download/install the required software
 
 To compile on Windows, you will need to download and install:
 * [Git](https://git-scm.com/download/win)
-* [Visual Studio 2017 Community](https://www.visualstudio.com/vs/) (compiler)
+* [Visual Studio 2022 Community](https://www.visualstudio.com/vs/) (compiler)
 * [vcpkg](https://github.com/Microsoft/vcpkg) (package manager)
 
 #### 2. Set up vcpkg
@@ -28,11 +28,11 @@ Choose one set of libraries, depending on the target platform and execute the fo
 
 * For 64-bit (x64) build:
 
-      vcpkg install boost-iostreams:x64-windows boost-asio:x64-windows boost-system:x64-windows boost-variant:x64-windows boost-lockfree:x64-windows luajit:x64-windows glew:x64-windows boost-filesystem:x64-windows boost-uuid:x64-windows physfs:x64-windows openal-soft:x64-windows libogg:x64-windows libvorbis:x64-windows zlib:x64-windows opengl:x64-windows nlohmann-json:x64-windows protobuf:x64-windows
+      vcpkg install boost-iostreams:x64-windows boost-asio:x64-windows boost-system:x64-windows boost-variant:x64-windows boost-lockfree:x64-windows luajit:x64-windows glew:x64-windows boost-filesystem:x64-windows boost-uuid:x64-windows physfs:x64-windows openal-soft:x64-windows libogg:x64-windows libvorbis:x64-windows zlib:x64-windows opengl:x64-windows nlohmann-json:x64-windows protobuf:x64-windows openssl:x64-windows
 
 * For 32-bit (Win32) build:
 
-      vcpkg install boost-iostreams:x86-windows boost-asio:x86-windows boost-system:x86-windows boost-variant:x86-windows boost-lockfree:x86-windows luajit:x86-windows glew:x86-windows boost-filesystem:x86-windows boost-uuid:x86-windows physfs:x86-windows openal-soft:x86-windows libogg:x86-windows libvorbis:x86-windows zlib:x86-windows opengl:x86-windows nlohmann-json:x86-windows protobuf:x86-windows
+      vcpkg install boost-iostreams:x86-windows boost-asio:x86-windows boost-system:x86-windows boost-variant:x86-windows boost-lockfree:x86-windows luajit:x86-windows glew:x86-windows boost-filesystem:x86-windows boost-uuid:x86-windows physfs:x86-windows openal-soft:x86-windows libogg:x86-windows libvorbis:x86-windows zlib:x86-windows opengl:x86-windows nlohmann-json:x86-windows protobuf:x86-windows openssl:x86-windows
 
 #### 5. Build
 
@@ -41,41 +41,6 @@ Choose one set of libraries, depending on the target platform and execute the fo
 1. Choose build configuration from the drop downs (Debug or Release and Win32 or x64). For best performance choose Release & x64.
 
 1. To start compiling **press F7**.
-
-# Microsoft Visual Studio 2015 (deprecated)
-> Note: since 2019-05-07(dd) the otclient.sln MSVS project file is no longer configured for use with OTClient SDK. Please follow Compiling on Windows (with vcpkg) instead. The following tutorial applies to master branch until commit [e3caaac](https://github.com/edubart/otclient/commit/e3caaacc55b68d27176645fbc2dc059398c9458f).
-
-**1. Download the required software**
-
-To compile OTClient on Windows, you will need:
-
-* [Visual Studio 2017](https://www.visualstudio.com/) (compiler)
-
-* [Otclient SDK v1.0](https://github.com/conde2/otclient-sdk) (libraries)
-
-* [OpenGL-ES-SDK](https://github.com/okk3/OpenGL-ES-SDK) (libraries for Directx9 Support)
-
-**2. Install the required software**
-
-Once you have downloaded the software listed in the step above, begin by installing Visual Studio. Extract OTClient SDK anywhere on your computer. (Ex: `C:\otclient-sdk`), run the file "register_otclient_sdk_env.bat" before running Visual Studio, to set the PATH environment variable for OTClient SDK, so that the compiler can find the libraries once we get to compiling the source code. Move the file "register_otclient_boost_env.bat" from OTClient SDK to the directory where you installed Boost C++ libraries and run it there (it should be in the directory called boost_1_63_0).
-
-
-**3. Download the source code**
-
-If you have a Git client installed, you can clone the latest copy with this command: `git clone https://github.com/edubart/otclient.git`
-
-
-If you don't have a Git client installed, you can download the latest copy of The OTClient from this URL: https://github.com/edubart/otclient/archive/master.zip
-
-**4. Build**
-
-Find the directory vc14 in the copy of OTClient that you downloaded, and open otclient.sln. This should launch Visual Studio, and you should be good to go.
-
-To configure the build, navigate to Build -> Configuration Manager in the menu. A dialog should pop up where you can choose between Release or Debug build, and 32-bit (Win32) or 64-bit (x64) build.
-
-To start compiling, open the Build menu again and click on Build Solution.
-
-For Directx9 Support: Link the libraries and set OPENGL_ES=2 as a preprocessor.
 
 # Codeblocks
 ### Download what you will need
