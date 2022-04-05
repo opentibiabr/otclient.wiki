@@ -5,8 +5,7 @@
 First install required development packages using pacman
 
 ```sh
-sudo pacman -Syu
-sudo pacman -S base-devel git cmake boost physfs openssl lua51 glew libvorbis openal zlib libogg nlohmann-json protobuf
+sudo pacman -Syu base-devel git cmake boost physfs openssl lua51 glew libvorbis openal zlib libogg nlohmann-json protobuf --needed
 ```
 
 ## 2. Get the sources, compile and run
@@ -29,7 +28,7 @@ Compile otclient
 
 ```sh
 cmake . -B build
-make build
+make -c build
 ./build/otclient
 ```
 
@@ -38,10 +37,10 @@ If you want to speed up the make process and you have multiple cores, you can us
 
 For example, to build using 8 cores:
 ```sh
-make build -j8
+make -c build -j8
 ```
 
 You can use nproc in order to use all cores available
 ```sh
-make build -j$(nproc)
+make -c build -j$(nproc)
 ```
