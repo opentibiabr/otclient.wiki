@@ -6,7 +6,7 @@ First install required development packages using apt-get
 ```sh
 sudo apt install -y build-essential cmake git # basic compiler libraries if needed
 
-sudo apt install -y libboost-all-dev libphysfs-dev liblua5.1-dev libssl-dev
+sudo apt install -y libasio-dev libphysfs-dev liblua5.1-dev libssl-dev
 sudo apt install -y libglew-dev libvorbis-dev libopenal-dev zlib1g-dev
 sudo apt install -y liblzma-dev nlohmann-json3-dev
 ```
@@ -41,7 +41,27 @@ sudo ldconfig # refresh shared library cache.
 If you find any problem during this process, you can find more information [here](https://github.com/protocolbuffers/protobuf/blob/v3.19.4/src/README.md).
 
 
-## 3. Installing otclient
+## 3. Install GCC-11
+Check your gcc version with
+```sh
+gcc -v
+```
+If it's **not** gcc-11, you have to install it: 
+
+```sh
+sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+sudo apt update
+sudo apt install -y gcc-11
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 6
+sudo update-alternatives --config gcc # and then write down number for gcc-11
+```
+
+Verify gcc version: 
+```sh
+gcc -v
+```
+
+## 4. Installing otclient
 
 Get the sources, compile and run
 
@@ -53,9 +73,9 @@ make
 ```
 
 
-## 4. Common Ubuntu problems:
+## 5. Common Ubuntu problems:
 
-### 4.1 libphysfs.a
+### 5.1 libphysfs.a
 
 If you have any error about missing libphysfs.a at the end of the make process, then do install physfs manually like this:
 
@@ -75,7 +95,7 @@ sudo mv /usr/local/lib/libphysfs.a /usr/lib/x86_64-linux-gnu/.
 ```
 
 
-### 4.2 libvorbis.a
+### 5.2 libvorbis.a
 
 If you have any error about libvorbis.a at the end of the make process, then remove everything and run `cmake` with these arguments:
 ```sh
@@ -85,7 +105,7 @@ cmake .. -DVORBISFILE_LIBRARY:FILEPATH=/usr/lib/x86_64-linux-gnu/libvorbisfile.s
 ```
 
 
-### 4.3 Compiling protobuf generated codes
+### 5.3 Compiling protobuf generated codes
 
 Make sure you did install protobuf from step 2.
 
@@ -100,7 +120,7 @@ cd src/framework/protobuf/proto/
 
 
 
-## 5. Run the client
+## 6. Run the client
 
 Once the make process has finished correctly, you can just execute `otclient` file inside the build folder.
 
