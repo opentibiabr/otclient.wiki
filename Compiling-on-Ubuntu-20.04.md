@@ -4,11 +4,7 @@
 First install required development packages using apt-get
 
 ```sh
-sudo apt install -y build-essential cmake git # basic compiler libraries if needed
-
-sudo apt install -y libasio-dev libphysfs-dev liblua5.1-dev libssl-dev
-sudo apt install -y libglew-dev libvorbis-dev libopenal-dev zlib1g-dev
-sudo apt install -y liblzma-dev nlohmann-json3-dev
+sudo apt install -y build-essential cmake git libasio-dev libphysfs-dev liblua5.1-dev libssl-dev libglew-dev libvorbis-dev libopenal-dev zlib1g-dev liblzma-dev nlohmann-json3-dev
 ```
 and if you are using 18.04, you may also need `sudo apt-get install -y libogg-dev`
 
@@ -32,7 +28,6 @@ To build:
 ```sh
 ./configure
 make
-make check
 sudo make install
 sudo ldconfig # refresh shared library cache.
 ```
@@ -41,24 +36,23 @@ sudo ldconfig # refresh shared library cache.
 If you find any problem during this process, you can find more information [here](https://github.com/protocolbuffers/protobuf/blob/v3.19.4/src/README.md).
 
 
-## 3. Install GCC-11
-Check your gcc version with
+## 3. Install g++-11
+Check your g++ version with
 ```sh
-gcc -v
+g++ -v
 ```
-If it's **not** gcc-11, you have to install it: 
+If it's **not** g++-11, you have to install it: 
 
 ```sh
 sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
 sudo apt update
-sudo apt install -y gcc-11
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 6
-sudo update-alternatives --config gcc # and then write down number for gcc-11
+sudo apt install -y g++-11
+sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 110
 ```
 
-Verify gcc version: 
+Verify g++ version: 
 ```sh
-gcc -v
+g++ -v
 ```
 
 ## 4. Installing otclient
