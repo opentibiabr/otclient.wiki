@@ -28,18 +28,18 @@ Choose one set of libraries, depending on the target platform and execute the fo
 
 * For 64-bit (x64) build:
 
-      vcpkg install asio:x64-windows luajit:x64-windows glew:x64-windows physfs:x64-windows openal-soft:x64-windows libogg:x64-windows libvorbis:x64-windows zlib:x64-windows opengl:x64-windows nlohmann-json:x64-windows protobuf:x64-windows openssl:x64-windows
+      vcpkg install asio:x64-windows luajit:x64-windows glew:x64-windows physfs:x64-windows openal-soft:x64-windows libogg:x64-windows libvorbis:x64-windows zlib:x64-windows opengl:x64-windows nlohmann-json:x64-windows liblzma:x64-windows protobuf:x64-windows openssl:x64-windows
 
 * 64-bit (x64) static isn't currently supported.
 
 * For 32-bit (Win32) normal build:
 
-      vcpkg install asio:x86-windows luajit:x86-windows glew:x86-windows physfs:x86-windows openal-soft:x86-windows libogg:x86-windows libvorbis:x86-windows zlib:x86-windows opengl:x86-windows nlohmann-json:x86-windows protobuf:x86-windows openssl:x86-windows
+      vcpkg install asio:x86-windows luajit:x86-windows glew:x86-windows physfs:x86-windows openal-soft:x86-windows libogg:x86-windows libvorbis:x86-windows zlib:x86-windows opengl:x86-windows nlohmann-json:x86-windows liblzma:x86-windows protobuf:x86-windows openssl:x86-windows
 
 
 * For 32-bit (Win32) static build:
 
-      vcpkg install --triplet x86-windows-static asio luajit glew physfs openal-soft libogg libvorbis zlib opengl nlohmann-json lzma protobuf openssl
+      vcpkg install --triplet x86-windows-static asio luajit glew physfs openal-soft libogg libvorbis zlib opengl nlohmann-json liblzma protobuf openssl
 
 #### 5. Build
 
