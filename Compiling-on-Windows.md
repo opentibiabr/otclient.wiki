@@ -39,7 +39,7 @@ Choose one set of libraries, depending on the target platform and execute the fo
 
 * For 32-bit (Win32) static build:
 
-      vcpkg install --triplet x86-windows-static asio luajit glew physfs openal-soft libogg libvorbis zlib opengl nlohmann-json protobuf openssl
+      vcpkg install --triplet x86-windows-static asio luajit glew physfs openal-soft libogg libvorbis zlib opengl nlohmann-json lzma protobuf openssl
 
 #### 5. Build
 
