@@ -2,10 +2,18 @@ Welcome to the mehah's otclient wiki!
 
 To compile **refer to** tutorials for specific platform:
 
-[Ubuntu 20.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-20.04)
-
-[Windows](https://github.com/mehah/otclient/wiki/Compiling-on-Windows)
+[Android](https://github.com/mehah/otclient/wiki/Compiling-on-Android)
 
 [Arch Linux](https://github.com/mehah/otclient/wiki/Compiling-on-Arch-Linux)
+
+[Debian 11](https://github.com/mehah/otclient/wiki/Compiling-on-Debian-11)
+
+[Ubuntu 20.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-20.04)
+
+[Ubuntu 22.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-22.04)
+
+[Windows with CMake](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-with-CMake) 
+
+[Windows with Visual Studio](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-with-Visual-Studio)
 
 
