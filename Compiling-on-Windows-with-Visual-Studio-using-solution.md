@@ -1,4 +1,4 @@
-# Microsoft Visual Studio 2022 with Visual Studio
+# Microsoft Visual Studio 2022 with Visual Studio using solution
 
 ## 1. Download/install the required software
 
