@@ -15,27 +15,26 @@ To open Powershell navigate to your desired directory e.g. `C:\` and choose `Ope
 
 Then you can safely proceed with configuring vcpkg:
 
-```
+```powershell
 git clone https://github.com/Microsoft/vcpkg
 cd vcpkg
 .\bootstrap-vcpkg.bat
+.\vcpkg integrate install
 ```
-
-## 3. Download the source code
-
-    git clone --recursive https://github.com/mehah/otclient.git
-
-## 4. Integration of vcpkg into Visual Studio
-
-Execute the following command in _Powershell_ to make libraries available to Visual Studio:
-
-       .\vcpkg integrate install
 
 Execute the following command in _Powershell_ with Administrator permission to set vcpkg environment variable:
 
-      [System.Environment]::SetEnvironmentVariable('VCPKG_ROOT','C:\vcpkg', [System.EnvironmentVariableTarget]::Machine)
+```powershell
+[System.Environment]::SetEnvironmentVariable('VCPKG_ROOT','C:\vcpkg', [System.EnvironmentVariableTarget]::Machine)
+```
 
-## 5. Build
+## 3. Download the source code
+```powershell
+    cd C:\
+    git clone --recursive https://github.com/mehah/otclient.git
+```
+
+## 4. Build
 
 1. Open Visual Studio. In "**Get started**", select "**Open a local folder**" and open the otclient main folder.
 
