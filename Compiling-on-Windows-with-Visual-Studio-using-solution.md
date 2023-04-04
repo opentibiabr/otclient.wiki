@@ -44,3 +44,5 @@ The libs are installed automatically following the next step.
 1. Choose build configuration from the drop downs (Release and x64).
 
 1. To start compiling **press F7**.
+
+---
