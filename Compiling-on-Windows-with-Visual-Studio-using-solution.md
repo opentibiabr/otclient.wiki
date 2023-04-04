@@ -10,16 +10,28 @@ To compile on Windows, you will need to download and install:
 ## 2. Set up vcpkg
 
 Make sure to follow full installation of `vcpkg`, per [Official Quickstart](https://github.com/Microsoft/vcpkg#quick-start) execute the following in _Powershell_:
-```
-git clone https://github.com/Microsoft/vcpkg
+
+To open Powershell navigate to your desired directory e.g. `C:\` and choose `Open PowerShell window here` (shift + right click).
+
+Then you can safely proceed with configuring vcpkg:
+```powershell
+git clone https://github.com/microsoft/vcpkg
 cd vcpkg
 .\bootstrap-vcpkg.bat
 .\vcpkg integrate install
 ```
 
-## 3. Download the source code
+Execute the following command in _Powershell_ with Administrator permission to set vcpkg environment variable: 
 
-    git clone --recursive https://github.com/mehah/otclient.git
+```powershell
+[System.Environment]::SetEnvironmentVariable('VCPKG_ROOT','C:\vcpkg', [System.EnvironmentVariableTarget]::Machine)
+```
+
+## 3. Download the source code
+```powershell
+cd C:\
+git clone --recursive https://github.com/mehah/otclient.git
+```
 
 ## 4. Install libraries
 
@@ -27,7 +39,7 @@ The libs are installed automatically following the next step.
 
 ## 5. Build
 
-1. **Open `vc17/otclient.vcxproj`**. This should launch Visual Studio.
+1. Open **`vc17/otclient.vcxproj`**. This should launch Visual Studio.
 
 1. Choose build configuration from the drop downs (Release and x64).
 
