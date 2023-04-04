@@ -39,7 +39,7 @@ The libs are installed automatically following the next step.
 
 ## 5. Build
 
-1. Open **`vc17/otclient.sln`**. This should launch Visual Studio.
+1. Open **`vc17\otclient.sln`**. This should launch Visual Studio.
 
 1. Choose build configuration from the drop downs (Release and x64).
 
