@@ -2,7 +2,7 @@
 
 ## Supported OS
 
-- Debian 11
+- Debian 12
 
 ## 1. Install the required software
 
@@ -15,36 +15,6 @@ sudo apt update
 sudo apt dist-upgrade
 sudo apt install git cmake build-essential autoconf libtool ca-certificates curl zip unzip tar pkg-config ninja-build libglew-dev libx11-dev ccache linux-headers-$(uname -r)
 ```
-
-Update cmake
-
-```
-sudo apt remove --purge cmake
-hash -r
-sudo apt install pip
-sudo pip install cmake --upgrade
-cmake --version
-```
-
-Update gcc
-
-```
-- Edit repository file: 
-sudo nano /etc/apt/sources.list
-
-- Append these lines to the end:
-deb http://deb.debian.org/debian testing main contrib non-free
-deb-src http://deb.debian.org/debian testing main contrib non-free
-- Save the file.
-
-sudo apt update
-sudo apt install gcc-11 -t testing && sudo apt install g++-11 -t testing
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 11 
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-11 11
-gcc-11 --version
-g++-11 --version
-```
-
 Install vcpkg
 
 ```
