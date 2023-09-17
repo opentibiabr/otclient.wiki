@@ -6,9 +6,7 @@ To compile **refer to** tutorials for specific platform:
 
 [Arch Linux](https://github.com/mehah/otclient/wiki/Compiling-on-Arch-Linux)
 
-[Debian 11](https://github.com/mehah/otclient/wiki/Compiling-on-Debian-11)
-
-[Ubuntu 20.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-20.04)
+[Debian](https://github.com/mehah/otclient/wiki/Compiling-on-Debian)
 
 [Ubuntu 22.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-22.04)
 
