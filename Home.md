@@ -8,6 +8,8 @@ To compile **refer to** tutorials for specific platform:
 
 [Debian](https://github.com/mehah/otclient/wiki/Compiling-on-Debian)
 
+[Ubuntu 20.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-20.04)
+
 [Ubuntu 22.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-22.04)
 
 [Windows with Visual Studio using CMake](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-(CMake))
