@@ -46,6 +46,4 @@ Launch the new launch configuration `Debug Lua Executable`
 
 ### Step 6 - Start debugging!
 Now you can add breakpoints to your lua code directly and profit.
-![image](https://github.com/mehah/otclient/assets/1935706/953a6f3f-3f86-4eec-ae77-dbac3a43be91)
-
-
+![lua-debug](https://github.com/mehah/otclient/assets/1935706/59c2587e-c7c7-42c2-a75b-6a9978a033dd)
