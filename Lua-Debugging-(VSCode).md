@@ -5,7 +5,7 @@ _Will be added in https://github.com/mehah/otclient/pull/671/files (remove me wh
 Open & build your the project in VSCode (make sure you build using debug, i.e. `Windows - Debug (MSVC)`)
 
 ### Step 2 - Install Extension
-Install the VSCode extension [Local Lua Debugger](https://marketplace.visualstudio.com/items?itemName=tomblind.local-lua-debugger-vscode)
+Install the VSCode [Local Lua Debugger](https://marketplace.visualstudio.com/items?itemName=tomblind.local-lua-debugger-vscode) extension
 
 ### Step 3 - Configure Extension
 Go to `File > Preferences > Settings` and search for `Lua-local: Interpreter` make sure this is set to `lua5.1`
