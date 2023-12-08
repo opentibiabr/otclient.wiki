@@ -1,4 +1,5 @@
 # Lua Debugging
+Will be added in https://github.com/mehah/otclient/pull/671/files (remove me when merged)
 
 ### Step 1 - Open & Build
 Open & build your the project in VSCode (make sure you build using debug, i.e. `Windows - Debug (MSVC)`)
