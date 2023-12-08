@@ -11,7 +11,7 @@ Install the VSCode [Local Lua Debugger](https://marketplace.visualstudio.com/ite
 Go to `File > Preferences > Settings` and search for `Lua-local: Interpreter` make sure this is set to `lua5.1`
 
 ### Step 4 - Add launch.json Configuration
-Add the following configuration to your `otclient/.vscode/launch.json` configuration file (if it doesn't exist create it and paste all of the below into it. Otherwise add just the contents of `"configurations":` as a new configuration).
+Add the following configuration to your `otclient/.vscode/launch.json` configuration file (if it doesn't exist create it and paste all of the below into it. Otherwise add just the contents of `"configurations": [` as a new configuration).
 ```json
 {
     "version": "0.2.0",
