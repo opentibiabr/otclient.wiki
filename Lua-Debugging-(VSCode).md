@@ -42,9 +42,10 @@ Add the following configuration to your `otclient/.vscode/launch.json` configura
 ### Step 5 - Launch in debug
 Launch the new launch configuration `Debug Lua Executable`
 
-![image](https://github.com/mehah/otclient/assets/1935706/53d6b97a-42df-4dab-a648-3435d930af1c)
+![image](https://github.com/mehah/otclient/assets/1935706/f9d1e616-fb33-4ae1-9e14-884ddcf0b76f)
 
 ### Step 6 - Start debugging!
 Now you can add breakpoints to your lua code directly and profit.
-![lua-debug](https://github.com/mehah/otclient/assets/1935706/1e6b5478-66d2-47ad-afc0-8709069c859c)
+![image](https://github.com/mehah/otclient/assets/1935706/953a6f3f-3f86-4eec-ae77-dbac3a43be91)
+
 
