@@ -101,7 +101,7 @@ Resgister the extended opcode event there:
     player:registerEvent('ExtendedOpcode') -- this
 ```
 
-In creaturescripts\extended_opcode.lua put: player:sendExtendedOpcode(MyCustomOpcode, SomeData)
+In creaturescripts\extended_opcode.lua you have to add your custom opcode to parse it.
 It should look like this:
 
 ```Lua
