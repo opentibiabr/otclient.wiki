@@ -80,7 +80,7 @@ end
 SERVER
 =============
 
-### Receiving data from client
+### Receiving custom opcode from the client
 **NOTE: Tested in Canary 1.x**
 
 You will need to register the event in login.lua.
@@ -128,7 +128,7 @@ end
 extendedOpcode:register()
 ```
 
-### Sending data back to client
+### Sending custom opcodes to the client
 To send some data you can use this function
 
 ```Lua
