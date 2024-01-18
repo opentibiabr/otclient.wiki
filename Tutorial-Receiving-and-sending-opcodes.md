@@ -1,4 +1,9 @@
-### Receiving custom opcode from the server
+=============
+CLIENT
+=============
+
+
+1. ### Receiving custom opcode from the server
 
 First go to:
 ```
@@ -56,7 +61,7 @@ end
 ```
 
 
-### Sending custom opcodes to the server
+2. ### Sending custom opcodes to the server
 
 On your module add this function to send some data to the server
 
@@ -71,4 +76,54 @@ function sendOpcode(someData)
     end
     return false
 end
+```
+
+=============
+CLIENT
+=============
+
+**NOTE: Tested in Canary 1.x**
+
+You will need to register the event in login.lua.
+In the function login.onLogin(player) look for:
+```
+    -- Events
+    player:registerEvent("PlayerDeath")
+    player:registerEvent("DropLoot")
+    player:registerEvent("BossParticipation")
+```
+
+Resgister the extended opcode event there:
+```
+    -- Events
+    player:registerEvent("PlayerDeath")
+    player:registerEvent("DropLoot")
+    player:registerEvent("BossParticipation")
+    player:registerEvent('ExtendedOpcode') -- this
+```
+
+In creaturescripts\extended_opcode.lua put: player:sendExtendedOpcode(MyCustomOpcode, SomeData)
+It should look like this:
+
+```
+local OPCODE_LANGUAGE = 1
+local OPCODE_MY_CUSTOM_OPCODE = 100
+
+local extendedOpcode = CreatureEvent("ExtendedOpcode")
+
+function extendedOpcode.onExtendedOpcode(player, opcode, buffer)
+    if opcode == OPCODE_LANGUAGE then
+        -- otclient language
+        if buffer == "en" or buffer == "pt" then
+            -- example, setting player language, because otclient is multi-language...
+            -- player:setStorageValue(SOME_STORAGE_ID, SOME_VALUE)
+        end
+    elseif opcode == OPCODE_MY_CUSTOM_OPCODE then
+        player:sendExtendedOpcode(OPCODE_MY_CUSTOM_OPCODE, 'SomeData')
+    else
+        -- other opcodes can be ignored, and the server will just work fine...
+    end
+end
+
+extendedOpcode:register()
 ```
