@@ -80,11 +80,12 @@ end
 SERVER
 =============
 
+### Receiving data from client
 **NOTE: Tested in Canary 1.x**
 
 You will need to register the event in login.lua.
 In the function login.onLogin(player) look for:
-```
+```Lua
     -- Events
     player:registerEvent("PlayerDeath")
     player:registerEvent("DropLoot")
@@ -92,7 +93,7 @@ In the function login.onLogin(player) look for:
 ```
 
 Resgister the extended opcode event there:
-```
+```Lua
     -- Events
     player:registerEvent("PlayerDeath")
     player:registerEvent("DropLoot")
@@ -103,7 +104,7 @@ Resgister the extended opcode event there:
 In creaturescripts\extended_opcode.lua put: player:sendExtendedOpcode(MyCustomOpcode, SomeData)
 It should look like this:
 
-```
+```Lua
 local OPCODE_LANGUAGE = 1
 local OPCODE_MY_CUSTOM_OPCODE = 100
 
@@ -125,3 +126,8 @@ end
 
 extendedOpcode:register()
 ```
+
+### Sending data back to client
+To send some data you can use this function
+
+### player:sendExtendedOpcode(OPCODE_MY_CUSTOM_OPCODE, 'SomeData')
