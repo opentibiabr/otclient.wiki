@@ -31,7 +31,7 @@ ExtendedIds = {
     Game = 4,
     Particles = 5,
     MapShader = 6,
-    NeedsUpdate = 7
+    NeedsUpdate = 7,
 
     MyCustomOpcode = 100,
 }
