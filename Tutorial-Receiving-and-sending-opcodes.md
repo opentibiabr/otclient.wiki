@@ -49,7 +49,8 @@ function terminate()
 end
 
 function onExtendedOpcode(protocol, opcode, buffer)
-    print(buffer)
+    -- the client received some data from the server, print it
+    print("Received data: ", buffer)
 end
 
 ```
@@ -63,6 +64,8 @@ On your module add this function to send some data to the server
 function sendOpcode(someData)
     local protocolGame = g_game.getProtocolGame()
     if protocolGame then
+        -- Sending data to the server, print it
+        print("Sending data: ", someData)
         protocolGame:sendExtendedOpcode(ExtendedIds.MyCustomOpcode, someData)
         return true
     end
