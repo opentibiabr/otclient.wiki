@@ -63,7 +63,7 @@ On your module add this function to send some data to the server
 function sendOpcode(someData)
     local protocolGame = g_game.getProtocolGame()
     if protocolGame then
-        protocolGame:sendExtendedOpcode(ExtendedIds.MyCustomOpcode, localeName)
+        protocolGame:sendExtendedOpcode(ExtendedIds.MyCustomOpcode, someData)
         return true
     end
     return false
