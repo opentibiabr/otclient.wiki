@@ -81,7 +81,7 @@ SERVER
 =============
 
 ### Receiving custom opcode from the client
-**NOTE: Tested in Canary 1.x**
+**NOTE: Tested in Canary**
 
 You will need to register the event in login.lua.
 In the function login.onLogin(player) look for:
