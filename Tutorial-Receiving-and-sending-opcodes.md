@@ -118,7 +118,8 @@ function extendedOpcode.onExtendedOpcode(player, opcode, buffer)
             -- player:setStorageValue(SOME_STORAGE_ID, SOME_VALUE)
         end
     elseif opcode == OPCODE_MY_CUSTOM_OPCODE then
-        player:sendExtendedOpcode(OPCODE_MY_CUSTOM_OPCODE, 'SomeData')
+        -- parse here any data received from the client
+        print("Received from client: ", buffer)
     else
         -- other opcodes can be ignored, and the server will just work fine...
     end
@@ -130,4 +131,6 @@ extendedOpcode:register()
 ### Sending data back to client
 To send some data you can use this function
 
-### player:sendExtendedOpcode(OPCODE_MY_CUSTOM_OPCODE, 'SomeData')
+```Lua
+player:sendExtendedOpcode(OPCODE_MY_CUSTOM_OPCODE, 'SomeData')
+```
