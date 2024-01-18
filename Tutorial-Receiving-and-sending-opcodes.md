@@ -41,14 +41,14 @@ Now on your module add the proper register and unregister method
 
 ```Lua
 function init()
-    ProtocolGame.registerExtendedOpcode(ExtendedIds.MyCustomOpcode, onExtendedLocales)
+    ProtocolGame.registerExtendedOpcode(ExtendedIds.MyCustomOpcode, onExtendedOpcode)
 end
 
 function terminate()
     ProtocolGame.unregisterExtendedOpcode(ExtendedIds.MyCustomOpcode)
 end
 
-function onExtendedLocales(protocol, opcode, buffer)
+function onExtendedOpcode(protocol, opcode, buffer)
     print(buffer)
 end
 
