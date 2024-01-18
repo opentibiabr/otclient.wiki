@@ -1,4 +1,3 @@
-=============
 CLIENT
 =============
 
@@ -78,8 +77,7 @@ function sendOpcode(someData)
 end
 ```
 
-=============
-CLIENT
+SERVER
 =============
 
 **NOTE: Tested in Canary 1.x**
