@@ -12,6 +12,8 @@ To compile **refer to** tutorials for specific platform:
 
 [Ubuntu 22.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-22.04)
 
+[Ubuntu 24.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-24.04)
+
 [Windows with Visual Studio using CMake](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-(CMake))
 
 [Windows with Visual Studio using solution](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-(Visual-Studio-Solution))
