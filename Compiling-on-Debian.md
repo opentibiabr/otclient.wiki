@@ -11,8 +11,7 @@ The following command will install Git, CMake, a compiler and the libraries used
 Git will be used to download the source code, and CMake will be used to generate the build files.
 
 ```
-sudo apt update
-sudo apt dist-upgrade
+sudo apt update && sudo apt dist-upgrade
 sudo apt install git cmake build-essential autoconf libtool ca-certificates curl zip unzip tar pkg-config ninja-build libglew-dev libx11-dev ccache linux-headers-$(uname -r)
 ```
 Install vcpkg
