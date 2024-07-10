@@ -15,16 +15,6 @@ g_game.disableFeature(GameSequencedPackets)
 
 **2. Search for this code:**
 ```Lua
-g_game.enableFeature(GameThingUpgradeClassification)
-```
-
-And then change it:
-```Lua
-g_game.disableFeature(GameThingUpgradeClassification)
-```
-
-**3. Search for this code:**
-```Lua
 g_game.enableFeature(GameThingClock)
 ```
 
@@ -33,7 +23,7 @@ And then change it:
 g_game.disableFeature(GameThingClock)
 ```
 
-**4. Search for this code:**
+**3. Search for this code:**
 ```Lua
 g_game.enableFeature(GameThingCounter)
 ```
