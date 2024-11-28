@@ -12,23 +12,3 @@ And then change it:
 ```Lua
 g_game.disableFeature(GameSequencedPackets)
 ```
-
-**2. Search for this code:**
-```Lua
-g_game.enableFeature(GameThingClock)
-```
-
-And then change it:
-```Lua
-g_game.disableFeature(GameThingClock)
-```
-
-**3. Search for this code:**
-```Lua
-g_game.enableFeature(GameThingCounter)
-```
-
-And then change it:
-```Lua
-g_game.disableFeature(GameThingCounter)
-```
