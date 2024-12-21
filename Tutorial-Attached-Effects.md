@@ -234,8 +234,10 @@ g_map.getTile(g_game.getLocalPlayer():getPosition()):attachParticleEffect("creat
 `creature:attachEffectById(<effect id>, <temporary>(true | false)) -- Temporary = does not save in character`
 
 
-##   - 5.2. TFS 1.5: https://github.com/kokekanon/forgottenserver-downgrade/pull/2/files
+##   - 5.2. TFS 1.5: 
 
+- 8.00 https://github.com/kokekanon/forgottenserver-downgrade/pull/2/files
+- 7.72 https://github.com/[kokekanon/TFS-1.5-7.72-Attach-Effect](https://github.com/kokekanon/TFS-1.5-7.72-Attach-Effect)
   ```lua
 player:setMapShader(shaderName, [temporary])
 player:getMapShader()
@@ -263,4 +265,4 @@ creature:attachEffectById(effectId, [temporary])
 
 ##   - 5.3. TFS 1.4.2 : https://github.com/kokekanon/TFS-1.4.2-Compatible-Aura-Effect-Wings-Shader-MEHAH
 
-##   - 5.4. Canary 13.40 : 
+##   - 5.4. Canary 13.40 :  https://github.com/opentibiabr/canary/pull/3061
