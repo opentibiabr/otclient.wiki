@@ -216,30 +216,43 @@ g_game.getLocalPlayer():attachWidget(widget)
 
 # <a name="Particle"> 4.- Particle</a>
 
-###   <a name="particlecreature">    - 4.1. Creature Widget:</a>
+###   <a name="particlecreature">    - 4.1. Particle Creature:</a>
 ```lua
 g_game.getLocalPlayer():attachParticleEffect("creature-effect")
 ```
 ![image](https://github.com/kokekanon/OTredemption-Picture-NODELETE/raw/main/Picture/Attached%20Effect/Creature/003_particula.gif?raw=true)
 
-###   <a name="particletile">    - 4.2. Tile Widget:</a>
+###   <a name="particletile">    - 4.2. Particle tile:</a>
 ```lua
 g_map.getTile(g_game.getLocalPlayer():getPosition()):attachParticleEffect("creature-effect")
 ```
 ![image](https://github.com/kokekanon/OTredemption-Picture-NODELETE/raw/main/Picture/Attached%20Effect/Tile/003_particulas.gif?raw=true)
 
+###   <a name="particletile">    - 4.3. Particle Widget:</a>
+```lua
+    local particle = g_ui.createWidget('GroupCooldownParticles', progressRect)
+    particle:fill('parent')
+    scheduleEvent(function() particle:destroy() end, 1000) 
+```
+![image](https://github.com/kokekanon/OTredemption-Picture-NODELETE/blob/main/Picture/Attached%20Effect/widget/004_cooldown.gif?raw=true)
+
+
 # <a name="connection"> 5.- Server Connection</a>
 ##   - 5.1. TFS  : Optimized tfs by SaiyansKing https://github.com/mehah/forgottenserver-optimized
 
-`creature:attachEffectById(<effect id>, <temporary>(true | false)) -- Temporary = does not save in character`
-
-
 ##   - 5.2. TFS 1.5: 
 
-- 8.00 https://github.com/kokekanon/forgottenserver-downgrade/pull/2/files
-- 7.72 https://github.com/[kokekanon/TFS-1.5-7.72-Attach-Effect](https://github.com/kokekanon/TFS-1.5-7.72-Attach-Effect)
+- 8.00 - 8.60 https://github.com/kokekanon/forgottenserver-downgrade/pull/2/files
+- 7.72 https://github.com/kokekanon/TFS-1.5-7.72-Attach-Effect
+
+##   - 5.3. TFS 1.4.2: https://github.com/kokekanon/TFS-1.4.2-Compatible-Aura-Effect-Wings-Shader-MEHAH
+
+##   - 5.4. Canary 13.40:  https://github.com/opentibiabr/canary/pull/3061
+
+##   - 5.5  functions
 
 ```lua
+creature:attachEffectById(<effect id>, <temporary>(true | false)) -- Temporary = does not save in character
 player:setMapShader(shaderName, [temporary])
 player:getMapShader()
 
@@ -264,6 +277,3 @@ creature:attachEffectById(effectId, [temporary])
 
 ```
 
-##   - 5.3. TFS 1.4.2 : https://github.com/kokekanon/TFS-1.4.2-Compatible-Aura-Effect-Wings-Shader-MEHAH
-
-##   - 5.4. Canary 13.40 :  https://github.com/opentibiabr/canary/pull/3061
