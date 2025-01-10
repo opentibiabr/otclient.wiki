@@ -29,11 +29,11 @@ Update gcc
 
 ```
 sudo apt update
-sudo apt install gcc-12 g++-12 -y
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-12 100 --slave /usr/bin/g++ g++ /usr/bin/g++-12 --slave /usr/bin/gcov gcov /usr/bin/gcov-12
-sudo update-alternatives --set gcc /usr/bin/gcc-12
-gcc-12 --version
-g++-12 --version
+sudo apt install gcc-13 g++-13 -y
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-13 100 --slave /usr/bin/g++ g++ /usr/bin/g++-13 --slave /usr/bin/gcov gcov /usr/bin/gcov-13
+sudo update-alternatives --set gcc /usr/bin/gcc-13
+gcc-13 --version
+g++-13 --version
 ```
 
 Install vcpkg
