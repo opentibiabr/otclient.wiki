@@ -5,29 +5,75 @@ It is inspired by browser behavior but includes simplifications and custom exten
 
 ---
 
+## ✅ Best Practices for Loading Modules with HTML
+
+Efficiently managing when and how HTML is loaded in modules is essential for **performance** and **resource usage**.  
+
+### 1. Avoid loading HTML in `onInit` for non-core modules
+It may be tempting to always call:
+```lua
+self:loadHtml("<html>")
+```
+inside the `onInit` of every module.  
+However, if you do this for all modules, **every HTML layout will be loaded into memory at game startup**.  
+
+- ❌ This leads to unnecessary memory consumption.  
+- ❌ Increases the game’s initial load time.  
+- ❌ Keeps modules in memory that the player may never actually open.  
+
+**Rule:**  
+- Only load HTML in `onInit` if the module is **core/essential** for the game (e.g., main HUD).  
+
+---
+
+### 2. Use `onGameStart` for modules that should load when entering the game
+Some modules are not part of the launcher/startup, but must be ready as soon as the player enters the game world.  
+For these cases, use the `onGameStart` event:
+
+```lua
+function Controller:onGameStart()
+    self:loadHtml("<html>")
+end
+```
+
+This ensures:
+- The HTML is only loaded **after the game has started**.  
+- When you leave the game screen, the module is automatically destroyed, freeing resources.  
+
+---
+
+### 3. Modules opened on demand (e.g., Quest Log)
+For optional modules, such as **Quest Log**, **Settings**, or similar:  
+
+- Provide a button or action to open the module.  
+- When opening:
+  ```lua
+  self:loadHtml("<html>")
+  ```
+- When closing:
+  ```lua
+  self:unloadHtml()
+  ```
+
+This pattern ensures the module’s UI is **only in memory when needed**.  
+
+---
+
+### 4. Summary of best practices
+- ✅ **Core modules** (HUD, status bars): load HTML in `onInit`.  
+- ✅ **Modules tied to gameplay start** (chat, inventory): load HTML in `onGameStart`.  
+- ✅ **Optional modules** (quest log, settings): load on demand with `loadHtml` when opening, and release memory with `unloadHtml` when closing.  
+
+---
+
 ## Table of Contents
 - [Supported CSS Properties](#-supported-css-properties)
-  - [`display`](#display)
-  - [`float`](#float)
-  - [`clear`](#clear)
-  - [`width` and `height`](#width-and-height)
-  - [`text-align`](#text-align)
-  - [`justify-items`](#justify-items)
-  - [`align-items`](#align-items)
 - [Special Attributes with `*` (Lua Bind)](#-special-attributes-with--lua-bind)
-  - [`*value`](#value)
-  - [`*if`](#if)
-  - [Script Context](#script-context)
 - [Events (no `*` required)](#-events-no--required)
-  - [Calling Lua methods from events](#calling-lua-methods-from-events)
-  - [Available variables](#available-variables)
-  - [`event` structure](#event-structure)
-  - [Supported Events](#-supported-events)
+- [Supported Events](#-supported-events)
 - [Query Selector Support](#-query-selector-support)
 - [OTML Integration](#-otml-integration)
-  - [OTML properties in CSS](#otml-properties-in-css)
-  - [OTML styles as Tag and Class](#otml-styles-as-tag-and-class)
-  - [`set` methods as properties](#set-methods-as-properties)
+- [New Methods](#-new-methods)
 - [Notes](#-notes)
 - [Summary](#-summary)
 
@@ -109,7 +155,7 @@ Events are declared normally, without `*`.
 
 Example:
 ```html
-<input onchange="print(self, target, event.value)">
+<input onChange="print(self, target, event.value)">
 ```
 
 ### Calling Lua methods from events
@@ -125,7 +171,7 @@ You can also call **controller methods** directly from events:
 ```lua
 ModuleController = Controller:new()
 function ModuleController:close()
-    self.ui:destroy()
+    self:unloadHtml()
 end
 ```
 
@@ -137,7 +183,36 @@ end
 ### `event` structure
 - `event.name` → event name.  
 - `event.value` → main value (when applicable).  
-- Some widgets provide extra fields (`text`, `data`, `checked`, `delta`, etc.).  
+
+### `onChange` behavior by widget type
+The fields available in the `event` object depend on the **widget class**:  
+
+- **UIComboBox**  
+  - `event.name = 'onOptionChange'`  
+  - `event.text` → selected option text  
+  - `event.data` → selected option data  
+
+- **UIRadioGroup**  
+  - `event.name = 'onSelectionChange'`  
+  - `event.selectedWidget` → newly selected widget  
+  - `event.previousSelectedWidget` → previously selected widget  
+
+- **UICheckBox**  
+  - `event.name = 'onCheckChange'`  
+  - `event.checked` → boolean indicating checked state  
+
+- **UIScrollBar**  
+  - `event.name = 'onValueChange'`  
+  - `event.value` → current scroll value  
+  - `event.delta` → amount of change  
+
+- **Widgets with `setValue`**  
+  - `event.name = 'onValueChange'`  
+  - `event.value` → updated value  
+
+- **Other widgets (default)**  
+  - `event.name = 'onTextChange'`  
+  - `event.value` → updated text  
 
 ---
 
@@ -273,6 +348,51 @@ Examples:
   ```html
   <div text-auto-resize="true"></div>
   ```
+
+---
+
+## 🆕 New Methods
+
+### Controller
+- **`controller:createWidgetFromHTML(html, parent)`**  
+  Creates a new widget from an HTML string.  
+  - `html`: string containing the HTML markup.  
+  - `parent`: optional widget to attach the new widget into. If `nil`, it will be created at the root level.  
+
+**Example**
+```lua
+local html = [[
+  <button onclick="self:onClick()">Click Me</button>
+]]
+local button = controller:createWidgetFromHTML(html, parentWidget)
+```
+
+### UIWidget
+Methods to insert new widgets directly inside an existing widget:
+
+- **`widget:append(html)`**  
+  Inserts new children from the given HTML string at the **end** of the widget’s children list.
+
+- **`widget:prepend(html)`**  
+  Inserts new children from the given HTML string at the **start** of the widget’s children list.
+
+- **`widget:insert(index, html)`**  
+  Inserts new children from the given HTML string at the **specified position** (`index`) inside the widget’s children list.  
+  - `index` is **1-based** (1 = first child, 2 = second, etc.).
+
+**Example**
+```lua
+local container = controller:findWidget("#content")
+
+-- Append to the end
+container:append("<label>New Label at the End</label>")
+
+-- Prepend to the beginning
+container:prepend("<label>New Label at the Top</label>")
+
+-- Insert at a specific position
+container:insert(2, "<label>Inserted at position 2</label>")
+```
 
 ---
 
