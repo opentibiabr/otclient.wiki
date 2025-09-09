@@ -109,7 +109,7 @@ Events are declared normally, without `*`.
 
 Example:
 ```html
-<input onChange="print(self, target, event.value)">
+<input onchange="print(self, target, event.value)">
 ```
 
 ### Calling Lua methods from events
