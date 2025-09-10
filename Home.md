@@ -3,6 +3,7 @@
 **Features**
 
 - [HTML/CSS](https://github.com/mehah/otclient/wiki/HTML-CSS-Support)
+- [Attached Effects](https://github.com/mehah/otclient/wiki/Tutorial-Attached-Effects)
 
 **To compile **refer to** tutorials for specific platform:**
 
