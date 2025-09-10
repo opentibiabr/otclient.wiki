@@ -155,7 +155,7 @@ Shows or hides the element based on a condition (internally uses `setVisible(tru
 Declare events as standard HTML attributes:
 
 ```html
-<input onChange="print(self, target, event.value)">
+<input onchange="print(self, target, event.value)">
 ```
 
 ### Calling Lua methods from events
