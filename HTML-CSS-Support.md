@@ -308,7 +308,7 @@ Use OTML styles either as **tags** or **classes**:
 ```html
 <window></window>                <!-- as tag -->
 <div class="window"></div>       <!-- as class -->
-<div class="window dark-theme bordered"></div>  <!-- mix multiple OTML styles -->
+<div class="window dark-theme bordered"></div>  <!-- mix multiple OTML/CSS styles -->
 ```
 
 ### `set` methods as properties
