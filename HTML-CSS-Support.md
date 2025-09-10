@@ -342,6 +342,13 @@ local btn = controller:createWidgetFromHTML(html, parentWidget)
 ```
 
 ### UIWidget
+When you load an HTML file with `self:loadHtml("<path>")`, the **root widget** created can be accessed from the controller using the property **`self.ui`**.  
+
+This allows you to manipulate the loaded HTML directly:
+```lua
+self.ui:append("<label>Hello Mehah</label>")
+```
+
 Insert and manage children using **HTML strings** or remove them via **CSS queries**:
 
 - **`widget:append(html)`**  
