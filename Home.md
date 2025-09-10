@@ -1,21 +1,25 @@
-Welcome to the mehah's otclient wiki!
+### Welcome to the mehah's otclient wiki!
 
-To compile **refer to** tutorials for specific platform:
+**Features**
 
-[Android](https://github.com/mehah/otclient/wiki/Compiling-on-Android)
+- [HTML/CSS](https://github.com/mehah/otclient/wiki/HTML-CSS-Support)
 
-[Arch Linux](https://github.com/mehah/otclient/wiki/Compiling-on-Arch-Linux)
+**To compile **refer to** tutorials for specific platform:**
 
-[Debian](https://github.com/mehah/otclient/wiki/Compiling-on-Debian)
+- [Android](https://github.com/mehah/otclient/wiki/Compiling-on-Android)
 
-[Ubuntu 20.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-20.04)
+- [Arch Linux](https://github.com/mehah/otclient/wiki/Compiling-on-Arch-Linux)
 
-[Ubuntu 22.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-22.04)
+- [Debian](https://github.com/mehah/otclient/wiki/Compiling-on-Debian)
 
-[Ubuntu 24.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-24.04)
+- [Ubuntu 20.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-20.04)
 
-[Windows with Visual Studio using CMake](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-(CMake))
+- [Ubuntu 22.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-22.04)
 
-[Windows with Visual Studio using solution](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-(Visual-Studio-Solution))
+- [Ubuntu 24.04](https://github.com/mehah/otclient/wiki/Compiling-on-Ubuntu-24.04)
+
+- [Windows with Visual Studio using CMake](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-(CMake))
+
+- [Windows with Visual Studio using solution](https://github.com/mehah/otclient/wiki/Compiling-on-Windows-(Visual-Studio-Solution))
 
 
