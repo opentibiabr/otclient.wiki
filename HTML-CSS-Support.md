@@ -269,17 +269,25 @@ In other words:
   <div *value="self.value = 'test'"></div>
   ```
 
-### `*if`
-Conditionally renders an element.  
-- When the condition is **true**, the element is rendered normally.  
-- When the condition is **false**, the system applies `display: none` internally.  
-  - This means the element is **not rendered** and does **not occupy layout space**.
-
+### `*if`  
+- Renders the element **only if the condition is true**.  
+- Otherwise, the element **does not exist in the layout** (does not take up space).  
 
 ```html
-<div *if="self.clientName == 'OTClient'">
-  Welcome to OTClient!
+<div *if="self.debugMode">
+  Debug Info: {{self.debugData}}
 </div>
+```
+
+### `*visible`  
+- The element **always exists in the layout**.  
+- If the condition is false, it becomes **invisible**, but **still takes up space**.  
+
+```html
+<!-- Keeps the table cell aligned even when empty -->
+<span *visible="self.hasDiscount">
+  -{{self.discount}}%
+</span>
 ```
 
 ### Script context
