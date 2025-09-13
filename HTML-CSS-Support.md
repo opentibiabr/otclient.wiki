@@ -5,6 +5,45 @@ It is inspired by browser behavior but includes simplifications and custom exten
 
 ---
 
+## 📐 Standard Structure for Screens
+
+Every HTML file used in the engine must have its content wrapped inside the **root `<html>` tag**.  
+This defines the widget tree root for that screen/module.
+
+### Example
+```html
+<style>
+    .content {
+        background-color: rgb(84, 36, 36);
+        width: 200px;
+        height: 200px;
+        text-align: center;
+        align-items: center;
+        font-size: 15;
+        border: 1 chocolate;
+    }
+</style>
+
+<script type="text">
+  self.welcomeMsg = 'Welcome to OTC'
+</script>
+
+<html>
+<div class="content">{{self.welcomeMsg}}</div>
+
+</html>
+```
+
+### Preview
+<img width="200" height="200" alt="image" src="https://github.com/user-attachments/assets/a06a7f21-e05c-4b8e-b946-f9d3dfba5e8b" />
+
+
+### Notes
+- Use `<style>` for CSS definitions specific to the screen.  
+- Use `<script>` only for **temporary inline Lua logic** (best practice is to keep logic in the controller).  
+- The `<html>` root is **mandatory**, everything rendered must be placed inside it.  
+
+
 ## ✅ Best Practices for Loading Modules with HTML
 
 Efficiently managing when and how HTML is loaded in modules is essential for **performance** and **resource usage**.
@@ -118,14 +157,110 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
 - **Supported:** `center`.
 - **Behavior:** Vertical centering of children.
 
+### `overflow`
+- **Supported:** `visible`, `hidden`, `clip`, `scroll`
+- **Behavior:**
+  - `visible`: Draws all children, even if they overflow the parent borders.
+  - `hidden`, `clip`: Children that overflow the parent borders are cut off and not displayed.
+  - `scroll`: Same as `hidden/clip`, but also shows a **vertical scrollbar** so the user can scroll to see the rest of the children.
+- ⚠️ **Current limitation:** Only **vertical scroll** is supported.
+
+
 ---
+
+
+
+## 📝 Text Expressions (`{{ }}`)
+
+Inside any text content, you can use **double curly braces** `{{ ... }}` to embed Lua expressions.  
+When the HTML is parsed, the expression is **evaluated in the controller context** and replaced with its value.
+
+### Example
+```html
+<div>Name: {{self.player.name}}, Age: {{self.player.age}}</div>
+```
+
+If in Lua you have:
+```lua
+self.player = { name = "Renato", age = 28 }
+```
+
+The widget will render as:
+```
+Name: Renato, Age: 28
+```
+
+### Notes
+- Expressions are evaluated in the same **Lua context** as attributes and events (`self`, `target`, etc.).
+- Useful for **dynamic text binding** without needing an explicit `*text` attribute.
+- The evaluation happens at parse time or when the bound value changes.
+
+
+## 📜 Script Tag Support
+
+The engine also supports the `<script></script>` tag inside HTML files.  
+This allows you to run **Lua code directly inside HTML**.
+
+### Example
+```html
+<script type="text">
+    self.player = {
+        name = 'Renato',
+        age = 37
+    }
+</script>
+```
+
+### Notes
+- Not recommended for production code, since it **mixes Lua logic with HTML layout**.  
+- Best used for **temporary tests or quick prototypes**.  
+- For maintainability, prefer defining logic in your **Lua controller** instead of inline `<script>`.  
 
 ## ⭐ Special Attributes with `*` (Lua Bind)
 
 These attributes bind HTML directly to **Lua**.
 
-### `*value`
-- **Without `*`:** value is treated as literal text
+### Execution vs Assignment
+
+Most `*` attributes (e.g., `*text`, `*if`) are **execution bindings**:  
+- They **evaluate** the expression on the right-hand side  
+- And **apply it to the widget** (calling setters internally)  
+
+Example:
+```html
+<label *text="self.title" />
+```
+This executes `self.title` and sets it as label text (`setText(self.title)`).
+
+---
+
+### `*value` and `*checked`
+These two are **assignment bindings**, not execution.  
+They behave in the opposite direction: the **element’s value/state** is written back to the Lua variable.
+
+- **`*value`**
+  ```html
+  <input name="text" *value="self.name" />
+  ```
+  If the user types **Renato**, the system assigns:
+  ```lua
+  self.name = "Renato"
+  ```
+
+- **`*checked`**
+  ```html
+  <input type="checkbox" *checked="self.isEnabled" />
+  ```
+  If the user checks the box, the system assigns:
+  ```lua
+  self.isEnabled = true
+  ```
+
+In other words:  
+- `*text`, `*if`, etc. → **Lua → Widget** (execution/assignment to widget)  
+- `*value`, `*checked` → **Widget → Lua** (assignment from element to variable)
+
+
   ```html
   <div value="Hello World"></div>
   ```
@@ -135,7 +270,12 @@ These attributes bind HTML directly to **Lua**.
   ```
 
 ### `*if`
-Shows or hides the element based on a condition (internally uses `setVisible(true/false)`):
+Conditionally renders an element.  
+- When the condition is **true**, the element is rendered normally.  
+- When the condition is **false**, the system applies `display: none` internally.  
+  - This means the element is **not rendered** and does **not occupy layout space**.
+
+
 ```html
 <div *if="self.clientName == 'OTClient'">
   Welcome to OTClient!
@@ -342,13 +482,6 @@ local btn = controller:createWidgetFromHTML(html, parentWidget)
 ```
 
 ### UIWidget
-When you load an HTML file with `self:loadHtml("<path>")`, the **root widget** created can be accessed from the controller using the property **`self.ui`**.  
-
-This allows you to manipulate the loaded HTML directly:
-```lua
-self.ui:append("<label>Hello Mehah</label>")
-```
-
 Insert and manage children using **HTML strings** or remove them via **CSS queries**:
 
 - **`widget:append(html)`**  
@@ -387,3 +520,4 @@ container:remove("label")
 - Attributes with `*` (`*value`, `*if`), the event system, `querySelector`, and OTML integration are **custom extensions** of this UI framework.
 - Load HTML via `self:loadHtml("<path>")` where `<path>` is the **file name inside the module** (e.g., `questlog.html`).
 - Link CSS via `<link href="file.css" />` inside your module HTML.
+
