@@ -127,6 +127,16 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
 - ⚠️ **Difference:** The implementations of `flex`, `inline-flex`, `grid`, `inline-grid`, and `table` are **partial/incomplete**.  
   At the moment they are **not very useful** and may not behave as in browsers.
 
+### `visibility`
+- **Supported:** `visible`, `hidden`
+- **Behavior:**
+  - `visible`: the element appears normally.
+  - `hidden`: the element **becomes invisible**, but **still takes up layout space**.
+
+⚠️ **Difference vs. `display: none;`**  
+- `visibility: hidden` → the element still **exists in the layout tree** and **reserves its space**, it is only not rendered.  
+- `display: none` → the element is **completely removed from the flow/layout**, as if it does not exist, reserving no space.
+
 ### `position`
 - **Supported:** `static`, `relative`, `absolute`.
 - **Behavior:**
