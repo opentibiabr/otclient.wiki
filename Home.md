@@ -2,7 +2,7 @@
 
 **Features**
 
-- [HTML/CSS](https://github.com/mehah/otclient/wiki/HTML-CSS-Support)
+- [HTML/CSS Integration Guide](https://github.com/mehah/otclient/wiki/HTML-CSS-Integration-Guide)
 - [Attached Effects](https://github.com/mehah/otclient/wiki/Tutorial-Attached-Effects)
 
 **To compile **refer to** tutorials for specific platform:**
