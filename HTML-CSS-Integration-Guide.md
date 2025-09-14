@@ -123,8 +123,17 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
 
 ### `display`
 - **Supported:** `block`, `inline`, `inline-block`, `flex`, `inline-flex`, `grid`, `inline-grid`, `table` (and variants), `none`.
-- **Behavior:** Controls line breaking, full-width blocks, and layout containers (flex, grid, table).
-- ⚠️ **Difference:** Flex, grid and table are simplified vs. browsers.
+- **Behavior:** Controls line breaking, full-width blocks, and layout containers.
+- ⚠️ **Difference:** The implementations of `flex`, `inline-flex`, `grid`, `inline-grid`, and `table` are **partial/incomplete**.  
+  At the moment they are **not very useful** and may not behave as in browsers.
+
+### `position`
+- **Supported:** `static`, `relative`, `absolute`.
+- **Behavior:**
+  - `static`: default, the element follows the normal flow.
+  - `relative`: offsets the element relative to its original position, without removing it from the flow.
+  - `absolute`: positions the element relative to the nearest positioned ancestor (or the root).
+- ⚠️ **Limitation:** Values like `fixed` and `sticky` are **not supported**.
 
 ### `float`
 - **Supported:** `left`, `right`, `none`.
