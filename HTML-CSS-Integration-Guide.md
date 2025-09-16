@@ -122,10 +122,8 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
 ## 🎨 Supported CSS Properties
 
 ### `display`
-- **Supported:** `block`, `inline`, `inline-block`, `flex`, `inline-flex`, `grid`, `inline-grid`, `table` (and variants), `none`.
+- **Supported:** `block`, `inline`, `inline-block`, `none`.
 - **Behavior:** Controls line breaking, full-width blocks, and layout containers.
-- ⚠️ **Difference:** The implementations of `flex`, `inline-flex`, `grid`, `inline-grid`, and `table` are **partial/incomplete**.  
-  At the moment they are **not very useful** and may not behave as in browsers.
 
 ### `visibility`
 - **Supported:** `visible`, `hidden`
