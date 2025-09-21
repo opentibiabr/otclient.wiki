@@ -153,9 +153,9 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
 - **Behavior:** Forces element below preceding floats.
 
 ### `width` and `height`
-- **Units:** `px`, `em`, `%`, `auto`, `fit-content`.
+- **Units:** `px`, `%`, `auto`, `fit-content`.
 - **Behavior:**
-  - `px`/`em`: fixed sizes
+  - `px`: fixed sizes
   - `%`: relative to parent
   - `auto`: expands/uses content depending on display
   - `fit-content`: sizes to content
@@ -280,15 +280,6 @@ They behave in the opposite direction: the **element’s value/state** is writte
 In other words:  
 - `*text`, `*if`, etc. → **Lua → Widget** (execution/assignment to widget)  
 - `*value`, `*checked` → **Widget → Lua** (assignment from element to variable)
-
-
-  ```html
-  <div value="Hello World"></div>
-  ```
-- **With `*`:** value is Lua code
-  ```html
-  <div *value="self.value = 'test'"></div>
-  ```
 
 ### `*if`  
 - Renders the element **only if the condition is true**.  
