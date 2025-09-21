@@ -182,10 +182,14 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
   - `scroll`: Same as `hidden/clip`, but also shows a **vertical scrollbar** so the user can scroll to see the rest of the children.
 - ⚠️ **Current limitation:** Only **vertical scroll** is supported.
 
+### `pointer-events`
+- **Supported:** `none`, `auto` (or any value other than `none`)
+- **Behavior (standard CSS):**
+  - Controls how the element responds to pointer events (mouse, touch, pen).
+  - In browsers, it can affect both SVG and HTML elements.  
+  - In our engine, we focus on the practical use case: **allowing or blocking mouse interactions**.
 
 ---
-
-
 
 ## 📝 Text Expressions (`{{ }}`)
 
