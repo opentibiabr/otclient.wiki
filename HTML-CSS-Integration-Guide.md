@@ -513,21 +513,29 @@ Insert and manage children using **HTML strings** or remove them via **CSS queri
 - **`widget:insert(index, html)`**  
   Insert children at a **specific position** (1-based index).
 
-- **`widget:remove(queryString)`**  
+- **`widget:remove(cssQuery)`**  
   **Remove all child elements** matching the given **CSS query selector** (ID, class, type, etc.).
+
+- **`widget:querySelector(cssQuery)`**  
+  Returns the **first child widget** (recursively) that matches the given CSS selector.  
+  Works exactly like `controller:findWidget`, but restricted to the subtree of the widget.
+
+- **`widget:querySelectorAll(cssQuery)`**  
+  Returns **all child widgets** (recursively) that match the given CSS selector.  
+  Works exactly like `controller:findWidgets`, but restricted to the subtree of the widget.
 
 **Example**
 ```lua
 local container = controller:findWidget("#content")
 
 -- Append to the end
-container:append("<label>New Label at the End</label>")
+container:append("<label class='line'>New Label</label>")
 
--- Prepend to the beginning
-container:prepend("<label>New Label at the Top</label>")
+-- Find first matching child inside container
+local line = container:querySelector(".line")
 
--- Insert at position 2
-container:insert(2, "<label>Inserted at position 2</label>")
+-- Find all matching children inside container
+local allLines = container:querySelectorAll(".line")
 
 -- Remove all <label> children
 container:remove("label")
