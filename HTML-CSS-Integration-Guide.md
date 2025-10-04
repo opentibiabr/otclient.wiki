@@ -302,6 +302,66 @@ In other words:
 </span>
 ```
 
+---
+
+### `*for` — Reactive Loop Rendering  
+
+Creates elements **reactively** based on a Lua list.  
+When the list is modified (insertion, removal, or update), the HTML is automatically updated without reloading the entire screen.
+
+```html
+<div *for="local player in self.players">
+  <div class="player-item">
+    <uicreature *outfit="{type = player.lookType}" center="true"></uicreature>
+    <div class="playerName">{{player.name}}</div>
+    <button onclick="self:removePlayer(index)">Remove</button>
+  </div>
+</div>
+```
+
+#### 📘 Behavior
+The expression follows this format:
+```
+*for="local <variable> in <table>"
+```
+Example:
+```
+*for="local player in self.players"
+```
+
+The inner content is rendered once **for each element in the list**.  
+When the list changes, only the affected elements are updated — without rebuilding the entire interface.
+
+#### 🧠 Available variables in context
+Inside a `*for` block, you can access:
+- `index` → zero-based index
+
+> Variables like `first`, `last`, `even`, and `odd` are **not yet available**, but will be added in future versions.
+
+#### 🪞Alias for index
+You can create **aliases** for the index if you wish to rename it:
+```html
+<div *for="local player in self.players; local i = index">
+  <label>Player {{i + 1}}: {{player.name}}</label>
+</div>
+```
+
+#### ⚙️ Simple example
+```html
+<div class="list">
+  <div *for="local item in self.items" onclick="print('Clicked', item)">
+    {{item}}
+  </div>
+</div>
+```
+
+#### 💡 Tip
+Perfect for dynamic lists such as inventories, player groups, menus, or rankings.
+
+---
+
+
+
 ### Script context
 - `self` → controller  
 - `target` → the widget where the attribute is set
