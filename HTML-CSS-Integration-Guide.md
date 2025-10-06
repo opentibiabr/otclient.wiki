@@ -191,6 +191,49 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
 
 ---
 
+### 🧱 Table Layout Support
+
+The engine now supports full **HTML table layout**, including proper alignment between `<th>` and `<td>` across header and body sections.
+
+<details>
+<summary>View table layout reference</summary>
+
+#### Supported Elements and Display Types
+| Element | Display Type |
+|----------|---------------|
+| `<table>` | `table` |
+| `<thead>` | `table-header-group` |
+| `<tbody>` | `table-row-group` |
+| `<tfoot>` | `table-footer-group` |
+| `<tr>` | `table-row` |
+| `<td>` | `table-cell` |
+| `<th>` | `table-cell` |
+| `<colgroup>` | `table-column-group` |
+| `<col>` | `table-column` |
+| `<caption>` | `table-caption` |
+
+#### Supported CSS and Attributes
+- `text-align`, `vertical-align`  
+- `width`, `height`, `min-width`, `max-width`  
+- `padding`, `margin`, `border`  
+- Automatic **fit-content** sizing for rows, columns, and cells  
+
+#### Example
+```html
+<table>
+  <thead>
+    <tr><th>Item</th><th>Qty</th><th>Price</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Sword</td><td>1</td><td>150 gp</td></tr>
+    <tr><td>Shield</td><td>1</td><td>120 gp</td></tr>
+  </tbody>
+</table>
+```
+</details> 
+
+---
+
 ## 📝 Text Expressions (`{{ }}`)
 
 Inside any text content, you can use **double curly braces** `{{ ... }}` to embed Lua expressions.  
