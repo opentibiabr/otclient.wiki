@@ -616,6 +616,10 @@ Insert and manage children using **HTML strings** or remove them via **CSS queri
 - **`widget:insert(index, html)`**  
   Insert children at a **specific position** (1-based index).
 
+- **`widget:html(html)`**  
+  Sets the widget’s inner content based on an HTML string.  
+  This method removes all existing children and inserts the new content, behaving the same way as assigning to `innerHTML` in a browser.
+
 - **`widget:remove(cssQuery)`**  
   **Remove all child elements** matching the given **CSS query selector** (ID, class, type, etc.).
 
