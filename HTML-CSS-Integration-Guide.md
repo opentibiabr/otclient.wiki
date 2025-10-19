@@ -190,6 +190,35 @@ The engine supports the standard HTML `<link>` tag to load **CSS files** from yo
   - In our engine, we focus on the practical use case: **allowing or blocking mouse interactions**.
 
 ---
+### 🧭 `placement` (HTML-only)
+- **Supported Values:**  
+  `auto` *(default)*,  
+  `top-left`, `top-right`, `bottom-left`, `bottom-right`,  
+  `left-center` / `center-left`,  
+  `right-center` / `center-right`,  
+  `top-center` / `center-top`,  
+  `bottom-center` / `center-bottom`,  
+  `center` / `middle`.
+
+- **Behavior:**  
+  Defines how the element is positioned relative to its parent container, similar to
+  how HTML/CSS handle alignment and positioning.  
+  Each value automatically applies anchors to align the element to the corresponding
+  side or center of the parent.
+
+- **Examples:**
+  ```html
+  <div placement="auto"></div>
+  <div placement="top-left"></div>
+  <div placement="bottom-center"></div>
+  <div placement="center"></div>
+
+#### 📝 Notes
+- The default `auto` value follows standard HTML/CSS positioning logic for absolute or relative layouts.  
+- Other values explicitly anchor the element inside the parent container.  
+- This attribute is **exclusive to HTML** — it **cannot be defined or overridden in CSS**.  
+
+---
 
 ### 🧱 Table Layout Support
 
