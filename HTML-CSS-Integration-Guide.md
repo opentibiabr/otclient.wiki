@@ -510,42 +510,49 @@ For `onChange`, fields **depend on the widget class**:
 
 ## 📋 Supported Events
 
-| Category               | Event               | Description                                      |
-|------------------------|---------------------|--------------------------------------------------|
-| **Style & Lifecycle**  | `onStyleApply`      | A style is applied                               |
-|                        | `onDestroy`         | Widget destroyed                                 |
-|                        | `onIdChange`        | Widget ID changed                                |
-|                        | `onWidthChange`     | Width changed                                    |
-|                        | `onHeightChange`    | Height changed                                   |
-|                        | `onResize`          | Widget resized                                   |
-|                        | `onEnabled`         | Enabled/disabled changed                         |
-|                        | `onPropertyChange`  | Any property changed                             |
-|                        | `onGeometryChange`  | Size/position changed                            |
-|                        | `onLayoutUpdate`    | Layout updated                                   |
-|                        | `onCreate`          | Widget created                                   |
-|                        | `onSetup`           | Widget set up                                    |
-| **Focus & Visibility** | `onFocusChange`     | Focus gained/lost                                |
-|                        | `onChildFocusChange`| Child focus changed                              |
-|                        | `onHoverChange`     | Hover state changed                              |
-|                        | `onVisibilityChange`| Visibility changed                               |
-| **Drag & Drop**        | `onDragEnter`       | Drag entered                                     |
-|                        | `onDragLeave`       | Drag left                                        |
-|                        | `onDragMove`        | Dragged over                                     |
-|                        | `onDrop`            | Dropped                                          |
-| **Keyboard**           | `onKeyText`         | Text input                                       |
-|                        | `onKeyDown`         | Key pressed                                      |
-|                        | `onKeyPress`        | Key held                                         |
-|                        | `onKeyUp`           | Key released                                     |
-|                        | `onEscape`          | Escape pressed                                   |
-| **Mouse**              | `onMousePress`      | Mouse button down                                |
-|                        | `onMouseRelease`    | Mouse button up                                  |
-|                        | `onMouseMove`       | Mouse moved                                      |
-|                        | `onMouseWheel`      | Wheel scrolled                                   |
-|                        | `onClick`           | Click                                            |
-|                        | `onDoubleClick`     | Double click                                     |
-| **Text & Fonts**       | `onTextAreaUpdate`  | Text area updated                                |
-|                        | `onFontChange`      | Font changed                                     |
-|                        | `onTextChange`      | Text changed                                     |
+| Event Name (HTML)      | Internal Mapping     | Description                                      |
+|------------------------|----------------------|--------------------------------------------------|
+| **Style & Lifecycle**  |                      |                                                  |
+| `onstyleapply`         | `onStyleApply`       | A style is applied                               |
+| `ondestroy`            | `onDestroy`          | Widget destroyed                                 |
+| `onidchange`           | `onIdChange`         | Widget ID changed                                |
+| `onwidthchange`        | `onWidthChange`      | Width changed                                    |
+| `onheightchange`       | `onHeightChange`     | Height changed                                   |
+| `onresize`             | `onResize`           | Widget resized                                   |
+| `onenabled`            | `onEnabled`          | Enabled/disabled changed                         |
+| `onpropertychange`     | `onPropertyChange`   | Any property changed                             |
+| `ongeometrychange`     | `onGeometryChange`   | Size/position changed                            |
+| `onlayoutupdate`       | `onLayoutUpdate`     | Layout updated                                   |
+| `oncreate`             | `onCreate`           | Widget created                                   |
+| `onsetup`              | `onSetup`            | Widget set up                                    |
+| **Focus & Visibility** |                      |                                                  |
+| `onfocus`              | `onFocusChange`      | Focus gained/lost                                |
+| `onchildfocus`         | `onChildFocusChange` | Child focus changed                              |
+| `onhover`              | `onHoverChange`      | Hover state changed                              |
+| `onvisibility`         | `onVisibilityChange` | Visibility changed                               |
+| **Drag & Drop**        |                      |                                                  |
+| `ondragenter`          | `onDragEnter`        | Drag entered                                     |
+| `ondragleave`          | `onDragLeave`        | Drag left                                        |
+| `ondragmove`           | `onDragMove`         | Dragged over                                     |
+| `ondrop`               | `onDrop`             | Dropped                                          |
+| **Keyboard**           |                      |                                                  |
+| `onkeytext`            | `onKeyText`          | Text input                                       |
+| `onkeydown`            | `onKeyDown`          | Key pressed                                      |
+| `onkeypress`           | `onKeyPress`         | Key held                                         |
+| `onkeyup`              | `onKeyUp`            | Key released                                     |
+| `onescape`             | `onEscape`           | Escape pressed                                   |
+| **Mouse**              |                      |                                                  |
+| `onmousepress`         | `onMousePress`       | Mouse button down                                |
+| `onmouserelease`       | `onMouseRelease`     | Mouse button up                                  |
+| `onmousemove`          | `onMouseMove`        | Mouse moved                                      |
+| `onmousewheel`         | `onMouseWheel`       | Wheel scrolled                                   |
+| `onclick`              | `onClick`            | Click                                            |
+| `ondoubleclick`        | `onDoubleClick`      | Double click                                     |
+| **Text & Fonts**       |                      |                                                  |
+| `ontextareaupdate`     | `onTextAreaUpdate`   | Text area updated                                |
+| `onfontchange`         | `onFontChange`       | Font changed                                     |
+| `ontextchange`         | `onTextChange`       | Text changed                                     |
+
 
 ---
 
