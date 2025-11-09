@@ -46,3 +46,6 @@ Select "APK" and proceed, create a new key, select it and proceed again.
 Select "Release" and proceed (Create).
 
 Now, just wait for the compilation to complete and you will have the .apk file in otclient-main/android/app/release, ready to play.
+
+## 8. Video-Tutorial (step by step)
+https://youtu.be/1HjtL_sF0GE
