@@ -1,10 +1,10 @@
-# Microsoft Visual Studio 2022 with Solution
+# Microsoft Visual Studio 2026 with Solution
 
 ## 1. Download/install the required software
 
 To compile on Windows, you will need to download and install:
 * [Git](https://git-scm.com/download/win)
-* [Visual Studio 2022 Community](https://visualstudio.microsoft.com/vs/) (compiler and english language pack)
+* [Visual Studio 2026 Community](https://visualstudio.microsoft.com/vs/) (compiler and english language pack)
 * [vcpkg](https://github.com/Microsoft/vcpkg) (package manager)
 
 ## 2. Set up vcpkg
