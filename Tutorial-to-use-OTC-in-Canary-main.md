@@ -6,9 +6,9 @@
 * [Client 15](https://github.com/dudantas/tibia-client/releases/latest)
 * Copy the **assets.json.sha256** file and place it in the **assets** folder.
 * Copy the **assets** folder and place it in **OTClient Redemption data/things/**. \
-  Rename the **assets** folder to **1511**.
+  Rename the **assets** folder to **1525**.
 * Copy the **sounds** folder and place it in **OTClient Redemption sounds/**. \
-  Rename the **sounds** folder to **1511**.
+  Rename the **sounds** folder to **1525**.
 * On **OTClient Redemption** **init.lua**, change:
 
 ```lua
@@ -72,7 +72,7 @@ if ENABLE_SERVERS then
         --
         ["http://127.0.0.1/login.php"] = {
             port = 80,
-            protocol = 1511,
+            protocol = 1525,
             httpLogin = true,
             useAuthenticator = false
         },
@@ -105,9 +105,9 @@ end
 * [Client 15](https://github.com/dudantas/tibia-client/releases/latest)
 * Copy the **assets.json.sha256** file and place it in the **assets** folder.
 * Copy the **assets** folder and place it in **OTClient Redemption data/things/**. \
-  Rename the **assets** folder to **1511**.
+  Rename the **assets** folder to **1525**.
 * Copy the **sounds** folder and place it in **OTClient Redemption sounds/**. \
-  Rename the **sounds** folder to **1511**.
+  Rename the **sounds** folder to **1525**.
 * On **OTClient Redemption** **init.lua**, change:
 
 ```lua
@@ -171,7 +171,7 @@ if ENABLE_SERVERS then
         --
         ["https://your-domain-or-ip/login.php"] = {
             port = 443,
-            protocol = 1511,
+            protocol = 1525,
             httpLogin = false,
             useAuthenticator = false
         },
